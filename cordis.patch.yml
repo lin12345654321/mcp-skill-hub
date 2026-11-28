@@ -1,0 +1,14 @@
+# @local/mcp-skill-hub — bundle patch.
+#
+# Host half: scans every project's MCP config files and skill libraries, serves
+# the management API over a webServer route and exposes the same operations as
+# one agent tool. Client half: registers a management page in Settings.
+#
+# Optional row config (all may be omitted):
+#   scan.extraRoots      string[]  extra project roots to scan (also editable in the page)
+#   scan.maxFileBytes    number    cap for reading one config file (default 4 MiB)
+#   scan.copyMaxBytes    number    cap for one skill copy/upload (default 32 MiB)
+- insert:
+    - id: mcp-skill-hub
+      name: '@local/mcp-skill-hub'
+      config: {}

@@ -1,0 +1,50 @@
+{
+  "name": "@local/mcp-skill-hub",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "DSH 扩展 · 技能与 MCP 统一管理：扫描本机项目与全局技能库（查看、检索、手动添加、本地上传、跨项目复制、移除、从可配置市场安装），并管理 DSH 连接的 MCP 服务器（表单/JSON 新增、编辑、启停、移除、可用功能、一次性连接探针）。",
+  "license": "MIT",
+  "keywords": [
+    "dsh",
+    "deepseek-harness",
+    "cordis",
+    "plugin",
+    "dsh-plugin",
+    "skills",
+    "management"
+  ],
+  "exports": {
+    ".": "./index.js",
+    "./client": "./client.js",
+    "./locale/*.json": "./locale/*.json",
+    "./icon": "./icon.svg",
+    "./package.json": "./package.json"
+  },
+  "files": [
+    "index.js",
+    "client.js",
+    "mcp.js",
+    "cordis.patch.yml",
+    "locale/*.json",
+    "icon.svg",
+    "README.md",
+    "tools/*.mjs",
+    "test/*.mjs"
+  ],
+  "scripts": {
+    "check": "node --check index.js && node --check client.js && node --check mcp.js && node tools/check-components.mjs && node tools/check-locale.mjs && node tools/check-styles.mjs && node tools/check-modals.mjs",
+    "test": "node --test test/host.test.mjs test/client.test.mjs test/client-interaction.test.mjs test/mcp.test.mjs"
+  },
+  "dsh": {
+    "bundle": {
+      "patch": "./cordis.patch.yml"
+    },
+    "client": {
+      "platform": "web",
+      "inject": [
+        "@deepseek-ai/dsh-client-ui-slots"
+      ]
+    }
+  }
+}

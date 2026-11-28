@@ -1,0 +1,6 @@
+{
+  "meta": {
+    "title": "dsh-mcp-skill-hub",
+    "description": "Skills and MCP in one place: scans skill libraries across every project and the global folders, with browse, search, add by hand, upload from disk, copy between projects, remove, and install from configurable markets; also manages the MCP servers DSH connects to (add, edit, enable, disable, remove, inspect tools, and a one-shot connection probe)."
+  }
+}
